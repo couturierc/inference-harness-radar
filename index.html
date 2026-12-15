@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Agentic Inference Optimization &amp; Evolving Harnesses — Dec 2026 Public Review</title>
+  <meta name="description" content="Interactive public literature synthesis comparing NVIDIA uSmith, WeaveLayer, MakerMaker Elise, VibeKernel, and 60 curated public sources (through Dec 14, 2026) on inference RSI, multi-model search, warm reload, verification contracts, and formal GPU kernel safety.">
+  <link rel="stylesheet" href="styles.css?v=20261215b">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to literature workspace</a>
+  <span id="sr-status" class="sr-only" role="status" aria-live="polite"></span>
+
+  <header class="masthead" role="banner">
+    <div class="masthead-inner">
+      <div class="masthead-top">
+        <div class="masthead-brand">
+          <span class="edition-mark">Public Literature Synthesis · Curated through Dec 14, 2026</span>
+          <span class="edition-sep" aria-hidden="true">/</span>
+          <span class="edition-scope">60 curated public papers, vendor reports &amp; OSS repos</span>
+        </div>
+        <div class="masthead-actions">
+          <button type="button" id="share-view-btn" class="ghost-btn" title="Copy a deep link to the current view, filters, reading list, and comparison">
+            Copy link
+          </button>
+          <button type="button" id="theme-toggle" class="ghost-btn" aria-pressed="false" title="Switch between light paper and dark ink">
+            Dark ink
+          </button>
+        </div>
+      </div>
+
+      <div class="masthead-body">
+        <h1>Agentic Inference Optimization &amp; Evolving Harnesses</h1>
+        <p class="masthead-thesis">
+          Coding agents now rewrite serving stacks end-to-end: from scratch-built kernel graphs (<strong>&mu;Smith</strong>), to agent-authored modular frameworks (<strong>WeaveLayer</strong>), to evolutionary feedback loops over vLLM and TokenSpeed (<strong>Elise</strong>), to minimal MCP-driven kernel loops (<strong>VibeKernel</strong>). Across 60 curated public sources (compiled through Dec 14, 2026), the decisive bottleneck has shifted from code generation to <em>decoupled verification, warm-state reload speed, and multi-model search diversity</em>.
+        </p>
+      </div>
+
+      <nav class="view-tabs" aria-label="Primary workspace views" role="tablist">
+        <button type="button" role="tab" class="tab-btn is-active" data-view="compare" aria-selected="true" aria-controls="panel-compare">
+          Compare Systems <span class="tab-count" id="tab-count-compare">4</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-view="atlas" aria-selected="false" aria-controls="panel-atlas">
+          Literature Atlas <span class="tab-count" id="tab-count-atlas">60</span>
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-view="playbook" aria-selected="false" aria-controls="panel-playbook">
+          Harness Playbook &amp; 6-Gate Audit
+        </button>
+        <button type="button" role="tab" class="tab-btn" data-view="saved" aria-selected="false" aria-controls="panel-saved">
+          Reading List <span class="tab-count" id="tab-count-saved">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+
+    <!-- ==================== VIEW 1: SIDE-BY-SIDE COMPARATOR ==================== -->
+    <section id="panel-compare" class="view-panel is-active" role="tabpanel" aria-label="Compare Systems">
+      <div class="section-intro">
+        <h2>Side-by-Side Architecture &amp; Evidence Comparator</h2>
+        <p>Contrast up to five systems across architectural bet, optimization scope, loop design, runtime reload cost, verification gates, source-reported headline numbers, and documented failure modes.</p>
+      </div>
+
+      <div class="compare-note" role="note">
+        <strong>Comparability note:</strong> Headline numbers come from each source's own hardware, model, workload, and baseline (for example GB300 vs MI355X vs B200 vs A100; vLLM versions differ across reports). Treat rows as architectural signals rather than apples-to-apples speed rankings.
+        <button type="button" id="compare-open-atlas-btn" class="text-btn">Explore all 60 sources in Atlas &rarr;</button>
+      </div>
+
+      <div class="compare-toolbar">
+        <div class="preset-group" role="group" aria-label="Comparison presets" id="compare-presets"></div>
+        <div class="compare-picker">
+          <label class="select-wrap" for="compare-add-select">
+            <span class="select-label">Add system</span>
+            <select id="compare-add-select"></select>
+          </label>
+          <button type="button" id="compare-clear-btn" class="ghost-btn">Clear</button>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: LITERATURE ATLAS ==================== -->
+    <section id="panel-atlas" class="view-panel" role="tabpanel" aria-label="Literature Atlas" hidden>
+      <div class="controls-bar">
+        <div class="search-row">
+          <label class="search-field" for="search-input">
+            <span class="sr-only">Search papers, mechanisms, metrics, hardware, or arXiv IDs</span>
+            <input type="search" id="search-input" placeholder="Filter by title, arXiv ID, mechanism, engine (uSmith, vLLM, SGLang, B200, MI355X, PTX, Lean)..." autocomplete="off">
+            <kbd class="search-kbd" aria-hidden="true">/</kbd>
+          </label>
+
+          <div class="control-selects">
+            <label class="select-wrap" for="sort-select">
+              <span class="select-label">Sort</span>
+              <select id="sort-select">
+                <option value="editorial">Editorial priority</option>
+                <option value="newest">Newest first</option>
+                <option value="oss">Open-source code first</option>
+                <option value="caveat">Failure audits first</option>
+                <option value="alpha">Title (A–Z)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="axis-strip" role="group" aria-label="Filter by thematic axis" id="axis-filters"></div>
+
+        <div class="facet-strip">
+          <div class="facet-toggles" role="group" aria-label="Quick attribute filters">
+            <button type="button" class="toggle-chip" data-facet="hasCode" aria-pressed="false">Has OSS code</button>
+            <button type="button" class="toggle-chip" data-facet="hasCaveat" aria-pressed="false">Failure audit / caveat</button>
+            <button type="button" class="toggle-chip" data-facet="inCompare" aria-pressed="false">Pinned to compare</button>
+            <button type="button" class="toggle-chip" data-facet="savedOnly" aria-pressed="false">Saved only</button>
+          </div>
+          <div class="result-meta">
+            <span id="result-summary">Showing 60 of 60 entries</span>
+            <button type="button" id="reset-filters-btn" class="text-btn" hidden>Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="atlas-split">
+        <div class="atlas-list-col">
+          <div class="list-header" aria-hidden="true">
+            <span>Paper / System</span>
+            <span>Source-Reported Signal</span>
+            <span>Actions</span>
+          </div>
+          <ul id="entry-list" class="entry-list" aria-label="Filtered literature entries"></ul>
+          <div id="empty-state" class="empty-state" hidden>
+            <p class="empty-title">No entries match the current filters.</p>
+            <p class="empty-hint">Try broadening your query (for example <code>vLLM</code>, <code>AB/BA</code>, <code>Lean</code>, or <code>MoE</code>) or clear active chips.</p>
+            <button type="button" id="empty-reset-btn" class="primary-btn">Reset all filters</button>
+          </div>
+        </div>
+
+        <aside id="detail-inspector" class="inspector" aria-label="Selected paper details"></aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: HARNESS PLAYBOOK & 6-GATE AUDIT ==================== -->
+    <section id="panel-playbook" class="view-panel" role="tabpanel" aria-label="Harness Playbook and 6-Gate Audit" hidden>
+      <div class="section-intro">
+        <h2>Interactive Harness Playbook &amp; Anti-Reward-Hacking Audit</h2>
+        <p>Synthesized operational rules across all five axes: classify candidate edits by runtime state invalidation, verify with six decoupled gates plus interleaved A-B / B-A pairing, and route multi-model search budgets without mid-trajectory thrashing.</p>
+      </div>
+
+      <!-- Part A: State-Invalidation Cycle-Cost Map -->
+      <section class="playbook-block" aria-labelledby="reload-heading">
+        <div class="block-head">
+          <h3 id="reload-heading">Runtime State-Invalidation Cycle-Cost Map</h3>
+          <p class="block-desc">Select an invalidation tier to inspect realistic wall-clock iteration speeds, reference implementations, and hard operational limits.</p>
+        </div>
+        <div class="tier-tabs" id="reload-tier-tabs" role="tablist" aria-label="State invalidation tiers"></div>
+        <div class="tier-detail" id="reload-tier-detail"></div>
+      </section>
+
+      <!-- Part B: Interactive 6-Gate Anti-Reward-Hacking Checklist -->
+      <section class="playbook-block" aria-labelledby="gates-heading">
+        <div class="block-head block-head-split">
+          <div>
+            <h3 id="gates-heading">Six-Gate Anti-Reward-Hacking Readiness Audit</h3>
+            <p class="block-desc">Check the gates enforced by your evaluation harness. Progress saves locally and encodes into your shareable URL.</p>
+          </div>
+          <div class="readiness-meter" id="readiness-meter" aria-live="polite"></div>
+        </div>
+        <div class="gate-list" id="gate-checklist"></div>
+        <div class="gate-footer">
+          <button type="button" id="gates-check-all" class="ghost-btn">Mark all enforced</button>
+          <button type="button" id="gates-reset" class="ghost-btn">Clear checklist</button>
+          <button type="button" id="gates-copy-md" class="primary-btn">Copy audit checklist (Markdown)</button>
+        </div>
+      </section>
+
+      <!-- Part C: Multi-Model Diversity & Verification Decision Rules -->
+      <section class="playbook-block" aria-labelledby="diversity-heading">
+        <div class="block-head">
+          <h3 id="diversity-heading">Multi-Model Search &amp; Bounded-RSI Decision Rules</h3>
+          <p class="block-desc">Empirical rules from DEI, DiVE, LEVI, SpecEvo, Squeeze Evolve, Anydev-Auto, RRSI, and Artificial Hivemind.</p>
+        </div>
+        <div class="rules-grid" id="playbook-rules"></div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 4: READING LIST & EXPORT ==================== -->
+    <section id="panel-saved" class="view-panel" role="tabpanel" aria-label="Reading List and Export" hidden>
+      <div class="section-intro">
+        <h2>Saved Reading List &amp; Markdown Export</h2>
+        <p>Bookmark papers from the Atlas to assemble a shareable reading pack (encoded into the page URL via Copy link), or export clean Markdown citations with verified alphaXiv, arXiv, OpenReview, and GitHub links.</p>
+      </div>
+
+      <div class="saved-toolbar">
+        <span id="saved-count-label" class="saved-count">0 saved entries</span>
+        <div class="saved-actions">
+          <button type="button" id="copy-saved-link-btn" class="ghost-btn">Copy shareable list link</button>
+          <button type="button" id="copy-saved-md-btn" class="primary-btn">Copy reading list as Markdown</button>
+          <button type="button" id="clear-saved-btn" class="ghost-btn">Clear saved</button>
+        </div>
+      </div>
+
+      <div id="saved-list-wrap"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>
+        Strictly public literature synthesis curated through December 14, 2026 (build 2026-12-15; zero third-party fonts or trackers). All links point directly to public papers (alphaXiv, arXiv, OpenReview, NeurIPS Virtual) and public open-source repositories.
+      </p>
+      <p class="footer-shortcuts">
+        Keyboard: <kbd>/</kbd> search · <kbd>1</kbd>–<kbd>7</kbd> filter axis · <kbd>j</kbd>/<kbd>k</kbd> move selection · <kbd>s</kbd> save · <kbd>c</kbd> compare · <kbd>Esc</kbd> clear
+      </p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js?v=20261215b"></script>
+  <script src="app.js?v=20261215b"></script>
+</body>
+</html>
